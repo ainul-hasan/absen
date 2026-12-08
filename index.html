@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Absensi Terpadu</title>
+    
+    <!-- PWA Setup -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10B981; --primary-dark: #059669; --bg-color: #F3F4F6;
+            --card-bg: #FFFFFF; --text-main: #1F2937; --text-muted: #6B7280; --border: #E5E7EB;
+            --siswa-color: #10B981; --guru-color: #3B82F6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: linear-gradient(135deg, #E0F2FE 0%, #FCE7F3 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; align-items: flex-start; }
+        
+        .app-container { background: var(--card-bg); width: 100%; max-width: 1200px; border-radius: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); padding: 30px; display: flex; flex-direction: column; gap: 20px; border: 1px solid rgba(255,255,255,0.5); }
+        
+        /* Navigasi Tab */
+        .nav-tabs { display: flex; gap: 10px; margin-bottom: 10px; background: #F3F4F6; padding: 5px; border-radius: 16px; }
+        .nav-tab { flex: 1; text-align: center; padding: 12px; border-radius: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.3s; border: none; background: transparent; font-size: 16px; }
+        .nav-tab.active-siswa { background: white; color: var(--siswa-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .nav-tab.active-guru { background: white; color: var(--guru-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .nav-tab:hover { background: #E5E7EB; }
+
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 24px; color: var(--text-main); font-weight: 800; }
+        .header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+        
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .btn-notif { padding: 8px 12px; background: #FEE2E2; color: #DC2626; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 5px; }
+        .btn-notif.active { background: #D1FAE5; color: #059669; }
+        
+        .profile-icon { width: 45px; height: 45px; background: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 20px; }
+        
+        .hero-card { border-radius: 24px; padding: 30px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); transition: all 0.3s; }
+        .hero-siswa { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); }
+        .hero-guru { background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2); }
+        .hero-text h2 { font-size: 28px; margin-bottom: 8px; font-weight: 800;}
+        .hero-text p { font-size: 15px; opacity: 0.9; max-width: 400px; }
+        
+        .filter-section { display: flex; gap: 15px; flex-wrap: wrap; background: #F9FAFB; padding: 15px; border-radius: 16px; border: 1px solid var(--border); }
+        .filter-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 150px;}
+        .filter-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: 5px;}
+        select { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: white; font-size: 14px; color: var(--text-main); outline: none; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2310B981%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto; }
+        select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
+        
+        .btn-refresh { color: white; border: none; border-radius: 12px; padding: 12px 24px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; margin-top: 22px; }
+        .btn-siswa { background: var(--siswa-color); }
+        .btn-siswa:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-guru { background: var(--guru-color); }
+        .btn-guru:hover { background: #2563EB; transform: translateY(-2px); }
+
+        .table-container { width: 100%; overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1000px; }
+        th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: center; }
+        th { background: #F9FAFB; color: var(--text-muted); font-weight: 700; font-size: 12px; text-transform: uppercase; position: sticky; top: 0; }
+        td { color: var(--text-main); }
+        td:nth-child(2), td:nth-child(3) { text-align: left; font-weight: 500; }
+        th:nth-child(2), th:nth-child(3) { text-align: left; }
+        
+        .hadir { display: inline-block; padding: 4px 8px; background: #D1FAE5; color: var(--primary-dark); border-radius: 8px; font-weight: 800; font-size: 12px; margin: 2px; }
+        .pulang { display: inline-block; padding: 4px 8px; background: #DBEAFE; color: #1D4ED8; border-radius: 8px; font-weight: 800; font-size: 12px; margin: 2px; }
+        
+        .loading { text-align: center; padding: 40px; color: var(--text-muted); font-weight: 600;}
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .app-container { padding: 20px; border-radius: 24px; }
+            .hero-card { flex-direction: column; text-align: center; gap: 20px; }
+            .filter-section { flex-direction: column; }
+            .btn-refresh { width: 100%; margin-top: 10px; }
+            .nav-tab { font-size: 14px; padding: 10px; }
+            .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <!-- TAB NAVIGASI -->
+    <div class="nav-tabs">
+        <button id="tabSiswa" class="nav-tab active-siswa" onclick="gantiTab('siswa')">👨‍🎓 Absensi Siswa</button>
+        <button id="tabGuru" class="nav-tab" onclick="gantiTab('guru')">👨‍🏫 Absensi Guru</button>
+    </div>
+
+    <!-- BAGIAN SISWA -->
+    <div id="kontenSiswa">
+        <div class="header" style="margin-bottom: 20px;">
+            <div>
+                <h1>Dashboard Siswa</h1>
+                <p id="greetingSiswa">Selamat Datang, Admin 👋</p>
+            </div>
+            <div class="header-right">
+                <button id="btnNotif" class="btn-notif" onclick="aktifkanNotifikasi()">
+                    🔔 Aktifkan Notif
+                </button>
+                <div class="profile-icon" style="background: var(--siswa-color);">S</div>
+            </div>
+        </div>
+
+        <div class="hero-card hero-siswa" style="margin-bottom: 20px;">
+            <div class="hero-text">
+                <h2>Pantau Kehadiran Siswa</h2>
+                <p>Data absensi otomatis dari RFID tersimpan rapi. Silakan gunakan filter di bawah untuk melihat rekap bulanan.</p>
+            </div>
+            <div style="font-size: 60px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">📊</div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-group">
+                <label>Sekolah</label>
+                <select id="fSekolahSiswa">
+                    <option value="MI 1">MI 1</option>
+                    <option value="MI 2">MI 2</option>
+                    <option value="MI 3">MI 3</option>
+                    <option value="MI 4">MI 4</option>
+                    <option value="MI 5">MI 5</option>
+                    <option value="MI 6">MI 6</option>
+                    <option value="SMP 1">SMP 1</option>
+                    <option value="SMP 2">SMP 2</option>
+                    <option value="SMP 3">SMP 3</option>
+                    <option value="SMK 1">SMK 1</option>
+                    <option value="SMK 2">SMK 2</option>
+                    <option value="SMK 3">SMK 3</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Bulan</label>
+                <select id="fBulanSiswa"></select>
+            </div>
+            <div class="filter-group">
+                <label>Tahun</label>
+                <select id="fTahunSiswa"></select>
+            </div>
+            <button class="btn-refresh btn-siswa" onclick="ambilDataSiswa()">Tampilkan Data</button>
+        </div>
+
+        <div class="table-container" style="margin-top: 20px;">
+            <table id="tabelSiswa">
+                <thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead>
+            </table>
+        </div>
+    </div>
+
+    <!-- BAGIAN GURU -->
+    <div id="kontenGuru" class="hidden">
+        <div class="header" style="margin-bottom: 20px;">
+            <div>
+                <h1>Dashboard Guru</h1>
+                <p id="greetingGuru">Selamat Datang, Admin 👋</p>
+            </div>
+            <div class="header-right">
+                <button id="btnNotifGuru" class="btn-notif" onclick="aktifkanNotifikasi()">
+                    🔔 Aktifkan Notif
+                </button>
+                <div class="profile-icon" style="background: var(--guru-color);">G</div>
+            </div>
+        </div>
+
+        <div class="hero-card hero-guru" style="margin-bottom: 20px;">
+            <div class="hero-text">
+                <h2>Pantau Kehadiran Guru</h2>
+                <p>Data absensi otomatis dari RFID tersimpan rapi. Silakan gunakan filter di bawah untuk melihat rekap bulanan.</p>
+            </div>
+            <div style="font-size: 60px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">📊</div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-group">
+                <label>Sekolah</label>
+                <select id="fSekolahGuru">
+                    <option value="MI">MI (Madrasah Ibtidaiyah)</option>
+                    <option value="SMP">SMP</option>
+                    <option value="SMK">SMK</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Bulan</label>
+                <select id="fBulanGuru"></select>
+            </div>
+            <div class="filter-group">
+                <label>Tahun</label>
+                <select id="fTahunGuru"></select>
+            </div>
+            <button class="btn-refresh btn-guru" onclick="ambilDataGuru()">Tampilkan Data</button>
+        </div>
+
+        <div class="table-container" style="margin-top: 20px;">
+            <table id="tabelGuru">
+                <thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ========================================================
+    // KONFIGURASI URL (GANTI DENGAN URL WEB APP ANDA)
+    // ========================================================
+    const URL_SISWA = "https://script.google.com/macros/s/AKfycbw1RbPovTDnLj6f5vU6-yYpkFADlaEG4jt8tAmLx0xzAJinZK92E1bPEIikW7-6tIYM/exec";
+    const URL_GURU  = "https://script.google.com/macros/s/AKfycbxJhfayRQ5nIySkfNl4q95TXVxS6WEbGRQ09_Xs4ViCq4tEut1sHpohqMGOwvw1YGnXFg/exec";
+    
+    const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const currentYear = new Date().getFullYear();
+
+    // ========================================================
+    // LOGIKA PWA (PROGRESSIVE WEB APP) & INSTALL PROMPT
+    // ========================================================
+    let deferredPrompt;
+    const installBtn = document.createElement('button');
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js').then(registration => {
+                console.log('ServiceWorker registered');
+            }).catch(err => {
+                console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+    }
+
+    // Siapkan Tombol Install Manual
+    installBtn.innerHTML = '📲 Install Aplikasi';
+    installBtn.style.cssText = 'position:fixed; bottom:20px; right:20px; z-index:9999; padding:12px 20px; background:#10B981; color:white; border:none; border-radius:30px; font-weight:bold; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer; display:none; transition: all 0.3s;';
+    
+    // Tangkap event saat Chrome menyatakan PWA siap di-install
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); // Cegah banner otomatis Chrome
+        deferredPrompt = e;
+        installBtn.style.display = 'block'; // Munculkan tombol kita
+        document.body.appendChild(installBtn);
+    });
+
+    // Aksi saat tombol diklik
+    installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt(); // Tampilkan pop-up install Chrome
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+            installBtn.style.display = 'none'; // Sembunyikan tombol jika sudah install
+        }
+        deferredPrompt = null;
+    });
+
+    // Sembunyikan tombol jika sudah di-install
+    window.addEventListener('appinstalled', () => {
+        installBtn.style.display = 'none';
+    });
+
+    // ========================================================
+    // LOGIKA NOTIFIKASI
+    // ========================================================
+    function aktifkanNotifikasi() {
+        if (!("Notification" in window)) {
+            alert("Browser ini tidak mendukung notifikasi.");
+            return;
+        }
+
+        Notification.requestPermission().then(permission => {
+            if (permission === "granted") {
+                document.getElementById('btnNotif').className = 'btn-notif active';
+                document.getElementById('btnNotif').innerText = '✅ Notif Aktif';
+                document.getElementById('btnNotifGuru').className = 'btn-notif active';
+                document.getElementById('btnNotifGuru').innerText = '✅ Notif Aktif';
+                
+                new Notification("Notifikasi Diaktifkan!", {
+                    body: "Anda akan menerima pemberitahuan jika ada siswa/guru yang absen.",
+                    icon: "icon-192.png"
+                });
+            } else {
+                alert("Izin notifikasi ditolak.");
+            }
+        });
+    }
+
+    // ========================================================
+    // LOGIKA UTAMA DASHBOARD
+    // ========================================================
+    window.onload = function() {
+        // Cek status notif jika sebelumnya sudah diizinkan
+        if (Notification.permission === "granted") {
+            document.getElementById('btnNotif').className = 'btn-notif active';
+            document.getElementById('btnNotif').innerText = '✅ Notif Aktif';
+            document.getElementById('btnNotifGuru').className = 'btn-notif active';
+            document.getElementById('btnNotifGuru').innerText = '✅ Notif Aktif';
+        }
+
+        isiDropdown('fBulanSiswa', 'fTahunSiswa');
+        isiDropdown('fBulanGuru', 'fTahunGuru');
+
+        const jam = new Date().getHours();
+        let sapaan = "Selamat Pagi";
+        if (jam >= 11 && jam < 15) sapaan = "Selamat Siang";
+        else if (jam >= 15 && jam < 18) sapaan = "Selamat Sore";
+        else if (jam >= 18) sapaan = "Selamat Malam";
+        document.getElementById('greetingSiswa').innerText = sapaan + ", Admin 👋";
+        document.getElementById('greetingGuru').innerText = sapaan + ", Admin 👋";
+
+        ambilDataSiswa();
+    };
+
+    function isiDropdown(idBulan, idTahun) {
+        const fBulan = document.getElementById(idBulan);
+        namaBulan.forEach((bln, index) => {
+            const option = document.createElement("option");
+            option.value = index + 1;
+            option.text = bln;
+            if (index === new Date().getMonth()) option.selected = true;
+            fBulan.appendChild(option);
+        });
+
+        const fTahun = document.getElementById(idTahun);
+        for (let i = 0; i < 3; i++) {
+            const option = document.createElement("option");
+            option.value = currentYear - i;
+            option.text = currentYear - i;
+            fTahun.appendChild(option);
+        }
+    }
+
+    function gantiTab(tab) {
+        const tabSiswa = document.getElementById('tabSiswa');
+        const tabGuru = document.getElementById('tabGuru');
+        const kontenSiswa = document.getElementById('kontenSiswa');
+        const kontenGuru = document.getElementById('kontenGuru');
+
+        if (tab === 'siswa') {
+            tabSiswa.className = 'nav-tab active-siswa';
+            tabGuru.className = 'nav-tab';
+            kontenSiswa.classList.remove('hidden');
+            kontenGuru.classList.add('hidden');
+            ambilDataSiswa();
+        } else {
+            tabSiswa.className = 'nav-tab';
+            tabGuru.className = 'nav-tab active-guru';
+            kontenGuru.classList.remove('hidden');
+            kontenSiswa.classList.add('hidden');
+            ambilDataGuru();
+        }
+    }
+
+    function ambilDataSiswa() {
+        const sekolah = document.getElementById('fSekolahSiswa').value;
+        const bulan = document.getElementById('fBulanSiswa').value;
+        const tahun = document.getElementById('fTahunSiswa').value;
+        const tabel = document.getElementById('tabelSiswa');
+
+        tabel.innerHTML = '<thead><tr><th colspan="35" class="loading">⏳ Sedang mengambil data siswa...</th></tr></thead>';
+
+        fetch(`${URL_SISWA}?aksi=get_rekap&sekolah=${encodeURIComponent(sekolah)}&bulan=${bulan}&tahun=${tahun}`)
+            .then(response => response.json())
+            .then(res => {
+                if (res.status === "success" && res.data && res.data.data) {
+                    const data = res.data.data;
+                    if (data.length <= 1) {
+                        tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Belum ada data siswa untuk bulan ini.</th></tr></thead>';
+                        return;
+                    }
+                    renderTabel(tabel, data, "NAMA SISWA", "KELAS");
+                } else {
+                    tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Sheet Rekap belum dibuat atau data kosong.</th></tr></thead>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Gagal terhubung ke server.</th></tr></thead>';
+            });
+    }
+
+    function ambilDataGuru() {
+        const sekolah = document.getElementById('fSekolahGuru').value;
+        const bulan = document.getElementById('fBulanGuru').value;
+        const tahun = document.getElementById('fTahunGuru').value;
+        const tabel = document.getElementById('tabelGuru');
+
+        tabel.innerHTML = '<thead><tr><th colspan="35" class="loading">⏳ Sedang mengambil data guru...</th></tr></thead>';
+
+        fetch(`${URL_GURU}?aksi=get_rekap&sekolah=${encodeURIComponent(sekolah)}&bulan=${bulan}&tahun=${tahun}`)
+            .then(response => response.json())
+            .then(res => {
+                if (res.status === "success" && res.data && res.data.data) {
+                    const data = res.data.data;
+                    if (data.length <= 1) {
+                        tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Belum ada data guru untuk bulan ini.</th></tr></thead>';
+                        return;
+                    }
+                    renderTabel(tabel, data, "NAMA GURU", "JABATAN");
+                } else {
+                    tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Sheet Rekap belum dibuat atau data kosong.</th></tr></thead>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Gagal terhubung ke server.</th></tr></thead>';
+            });
+    }
+
+    function renderTabel(tabelElement, data, judulKolom2, judulKolom3) {
+        let html = '<thead><tr>';
+        data[0].forEach((kolom, index) => {
+            if (index === 1) html += `<th style="min-width:200px;">${judulKolom2}</th>`;
+            else if (index === 2) html += `<th style="min-width:150px;">${judulKolom3}</th>`;
+            else html += `<th>${kolom}</th>`;
+        });
+        html += '</tr></thead><tbody>';
+
+        for (let i = 1; i < data.length; i++) {
+            if (!data[i][1]) continue; 
+
+            html += '<tr>';
+            for (let j = 0; j < data[i].length; j++) {
+                let nilai = data[i][j];
+                
+                if (j >= 3 && j <= 33) { 
+                    if (nilai === "H") {
+                        html += `<td><span class="hadir">H</span></td>`;
+                    } else if (nilai === "P") {
+                        html += `<td><span class="pulang">P</span></td>`;
+                    } else if (nilai && nilai.includes("/")) {
+                        html += `<td><span class="hadir">H</span> <span class="pulang">P</span></td>`;
+                    } else {
+                        html += `<td>${nilai !== null ? nilai : ""}</td>`;
+                    }
+                } 
+                else if (j === 1 || j === 2) {
+                    html += `<td>${nilai !== null ? nilai : ""}</td>`;
+                } 
+                else {
+                    html += `<td>${nilai !== null ? nilai : ""}</td>`;
+                }
+            }
+            html += '</tr>';
+        }
+        html += '</tbody>';
+        tabelElement.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
