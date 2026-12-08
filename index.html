@@ -71,6 +71,49 @@
         .loading { text-align: center; padding: 40px; color: var(--text-muted); font-weight: 600;}
         .hidden { display: none !important; }
 
+        /* ========================================================
+           CSS UNTUK MODAL POP-UP INSTALL
+           ======================================================== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 99999; padding: 20px;
+            opacity: 1; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.hidden { opacity: 0; pointer-events: none; display: flex !important; }
+        .modal-content {
+            background: white; padding: 40px; border-radius: 24px;
+            max-width: 500px; width: 100%; text-align: center;
+            position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-content img { width: 120px; height: 120px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); }
+        .modal-content h2 { font-size: 24px; color: var(--text-main); margin-bottom: 10px; font-weight: 800; }
+        .modal-content p { color: var(--text-muted); font-size: 15px; margin-bottom: 30px; line-height: 1.5; }
+        
+        .btn-install-besar {
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            width: 100%; padding: 18px; background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+            color: white; font-size: 18px; font-weight: 800; border: none; border-radius: 16px;
+            cursor: pointer; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-install-besar:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(16, 185, 129, 0.4); }
+        
+        .btn-close-modal {
+            position: absolute; top: 15px; right: 15px;
+            background: #F3F4F6; border: none; width: 35px; height: 35px;
+            border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted);
+            display: flex; justify-content: center; align-items: center; transition: 0.2s;
+        }
+        .btn-close-modal:hover { background: #E5E7EB; color: #EF4444; }
+        .manual-instruction { margin-top: 15px; font-size: 12px; color: #9CA3AF; }
+
         @media (max-width: 768px) {
             .app-container { padding: 20px; border-radius: 24px; }
             .hero-card { flex-direction: column; text-align: center; gap: 20px; }
@@ -78,10 +121,31 @@
             .btn-refresh { width: 100%; margin-top: 10px; }
             .nav-tab { font-size: 14px; padding: 10px; }
             .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .modal-content { padding: 30px 20px; }
+            .modal-content img { width: 90px; height: 90px; }
         }
     </style>
 </head>
 <body>
+
+<!-- ========================================================
+     POP-UP MODAL INSTALL (MUNCUL OTOMATIS)
+     ======================================================== -->
+<div id="installModal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <button class="btn-close-modal" onclick="tutupModal()">✕</button>
+        <!-- Pastikan nama file gambarnya sesuai -->
+        <img src="icon-192.png" alt="Logo Absensi">
+        <h2>Install Aplikasi Absensi</h2>
+        <p>Dapatkan akses lebih cepat dan tanpa browser! Install aplikasi ini ke layar utama HP Anda sekarang.</p>
+        
+        <button id="btnModalInstall" class="btn-install-besar">
+            📲 Install Sekarang
+        </button>
+        
+        <p class="manual-instruction">Jika tombol tidak berfungsi, klik titik tiga di pojok kanan atas browser lalu pilih <b>"Install App"</b> atau <b>"Tambahkan ke Layar Utama"</b>.</p>
+    </div>
+</div>
 
 <div class="app-container">
     
@@ -99,9 +163,7 @@
                 <p id="greetingSiswa">Selamat Datang, Admin 👋</p>
             </div>
             <div class="header-right">
-                <button id="btnNotif" class="btn-notif" onclick="aktifkanNotifikasi()">
-                    🔔 Aktifkan Notif
-                </button>
+                <button id="btnNotif" class="btn-notif" onclick="aktifkanNotifikasi()">🔔 Aktifkan Notif</button>
                 <div class="profile-icon" style="background: var(--siswa-color);">S</div>
             </div>
         </div>
@@ -118,35 +180,19 @@
             <div class="filter-group">
                 <label>Sekolah</label>
                 <select id="fSekolahSiswa">
-                    <option value="MI 1">MI 1</option>
-                    <option value="MI 2">MI 2</option>
-                    <option value="MI 3">MI 3</option>
-                    <option value="MI 4">MI 4</option>
-                    <option value="MI 5">MI 5</option>
-                    <option value="MI 6">MI 6</option>
-                    <option value="SMP 1">SMP 1</option>
-                    <option value="SMP 2">SMP 2</option>
-                    <option value="SMP 3">SMP 3</option>
-                    <option value="SMK 1">SMK 1</option>
-                    <option value="SMK 2">SMK 2</option>
-                    <option value="SMK 3">SMK 3</option>
+                    <option value="MI 1">MI 1</option><option value="MI 2">MI 2</option><option value="MI 3">MI 3</option>
+                    <option value="MI 4">MI 4</option><option value="MI 5">MI 5</option><option value="MI 6">MI 6</option>
+                    <option value="SMP 1">SMP 1</option><option value="SMP 2">SMP 2</option><option value="SMP 3">SMP 3</option>
+                    <option value="SMK 1">SMK 1</option><option value="SMK 2">SMK 2</option><option value="SMK 3">SMK 3</option>
                 </select>
             </div>
-            <div class="filter-group">
-                <label>Bulan</label>
-                <select id="fBulanSiswa"></select>
-            </div>
-            <div class="filter-group">
-                <label>Tahun</label>
-                <select id="fTahunSiswa"></select>
-            </div>
+            <div class="filter-group"><label>Bulan</label><select id="fBulanSiswa"></select></div>
+            <div class="filter-group"><label>Tahun</label><select id="fTahunSiswa"></select></div>
             <button class="btn-refresh btn-siswa" onclick="ambilDataSiswa()">Tampilkan Data</button>
         </div>
 
         <div class="table-container" style="margin-top: 20px;">
-            <table id="tabelSiswa">
-                <thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead>
-            </table>
+            <table id="tabelSiswa"><thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead></table>
         </div>
     </div>
 
@@ -158,9 +204,7 @@
                 <p id="greetingGuru">Selamat Datang, Admin 👋</p>
             </div>
             <div class="header-right">
-                <button id="btnNotifGuru" class="btn-notif" onclick="aktifkanNotifikasi()">
-                    🔔 Aktifkan Notif
-                </button>
+                <button id="btnNotifGuru" class="btn-notif" onclick="aktifkanNotifikasi()">🔔 Aktifkan Notif</button>
                 <div class="profile-icon" style="background: var(--guru-color);">G</div>
             </div>
         </div>
@@ -182,21 +226,13 @@
                     <option value="SMK">SMK</option>
                 </select>
             </div>
-            <div class="filter-group">
-                <label>Bulan</label>
-                <select id="fBulanGuru"></select>
-            </div>
-            <div class="filter-group">
-                <label>Tahun</label>
-                <select id="fTahunGuru"></select>
-            </div>
+            <div class="filter-group"><label>Bulan</label><select id="fBulanGuru"></select></div>
+            <div class="filter-group"><label>Tahun</label><select id="fTahunGuru"></select></div>
             <button class="btn-refresh btn-guru" onclick="ambilDataGuru()">Tampilkan Data</button>
         </div>
 
         <div class="table-container" style="margin-top: 20px;">
-            <table id="tabelGuru">
-                <thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead>
-            </table>
+            <table id="tabelGuru"><thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead></table>
         </div>
     </div>
 
@@ -213,69 +249,67 @@
     const currentYear = new Date().getFullYear();
 
     // ========================================================
-    // LOGIKA PWA (PROGRESSIVE WEB APP) & INSTALL PROMPT
+    // LOGIKA PWA & MODAL INSTALL
     // ========================================================
     let deferredPrompt;
-    const installBtn = document.createElement('button');
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js').then(registration => {
-                console.log('ServiceWorker registered');
-            }).catch(err => {
-                console.log('ServiceWorker registration failed: ', err);
-            });
+            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed: ', err));
         });
     }
 
-    // Siapkan Tombol Install Manual
-    installBtn.innerHTML = '📲 Install Aplikasi';
-    installBtn.style.cssText = 'position:fixed; bottom:20px; right:20px; z-index:9999; padding:12px 20px; background:#10B981; color:white; border:none; border-radius:30px; font-weight:bold; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer; display:none; transition: all 0.3s;';
-    
-    // Tangkap event saat Chrome menyatakan PWA siap di-install
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault(); // Cegah banner otomatis Chrome
-        deferredPrompt = e;
-        installBtn.style.display = 'block'; // Munculkan tombol kita
-        document.body.appendChild(installBtn);
+    // Tampilkan Modal saat halaman dimuat (kecuali sudah diinstal)
+    window.addEventListener('load', () => {
+        // Jika diakses lewat file:///, jangan tampilkan
+        if(window.location.protocol !== 'file:') {
+            document.getElementById('installModal').classList.remove('hidden');
+        }
     });
 
-    // Aksi saat tombol diklik
-    installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt(); // Tampilkan pop-up install Chrome
+    // Tangkap event install Chrome
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); 
+        deferredPrompt = e;
+        // Pastikan modal tetap terbuka saat tombol install siap
+        document.getElementById('installModal').classList.remove('hidden');
+    });
+
+    // Aksi tombol Install Besar
+    document.getElementById('btnModalInstall').addEventListener('click', async () => {
+        if (!deferredPrompt) {
+            alert("Browser belum siap untuk install. Pastikan Anda menggunakan Chrome dan membuka lewat HTTPS/localhost.");
+            return;
+        }
+        deferredPrompt.prompt(); 
         const { outcome } = await deferredPrompt.userChoice;
         if (outcome === 'accepted') {
-            installBtn.style.display = 'none'; // Sembunyikan tombol jika sudah install
+            tutupModal(); // Tutup modal jika sukses
         }
         deferredPrompt = null;
     });
 
-    // Sembunyikan tombol jika sudah di-install
+    // Tombol Close Modal
+    function tutupModal() {
+        document.getElementById('installModal').classList.add('hidden');
+    }
+
+    // Sembunyikan jika sudah diinstal
     window.addEventListener('appinstalled', () => {
-        installBtn.style.display = 'none';
+        tutupModal();
     });
 
     // ========================================================
     // LOGIKA NOTIFIKASI
     // ========================================================
     function aktifkanNotifikasi() {
-        if (!("Notification" in window)) {
-            alert("Browser ini tidak mendukung notifikasi.");
-            return;
-        }
-
+        if (!("Notification" in window)) { alert("Browser ini tidak mendukung notifikasi."); return; }
         Notification.requestPermission().then(permission => {
             if (permission === "granted") {
                 document.getElementById('btnNotif').className = 'btn-notif active';
                 document.getElementById('btnNotif').innerText = '✅ Notif Aktif';
                 document.getElementById('btnNotifGuru').className = 'btn-notif active';
                 document.getElementById('btnNotifGuru').innerText = '✅ Notif Aktif';
-                
-                new Notification("Notifikasi Diaktifkan!", {
-                    body: "Anda akan menerima pemberitahuan jika ada siswa/guru yang absen.",
-                    icon: "icon-192.png"
-                });
             } else {
                 alert("Izin notifikasi ditolak.");
             }
@@ -285,8 +319,7 @@
     // ========================================================
     // LOGIKA UTAMA DASHBOARD
     // ========================================================
-    window.onload = function() {
-        // Cek status notif jika sebelumnya sudah diizinkan
+    window.addEventListener('load', function() {
         if (Notification.permission === "granted") {
             document.getElementById('btnNotif').className = 'btn-notif active';
             document.getElementById('btnNotif').innerText = '✅ Notif Aktif';
@@ -306,7 +339,7 @@
         document.getElementById('greetingGuru').innerText = sapaan + ", Admin 👋";
 
         ambilDataSiswa();
-    };
+    });
 
     function isiDropdown(idBulan, idTahun) {
         const fBulan = document.getElementById(idBulan);
