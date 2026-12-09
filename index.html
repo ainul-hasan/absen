@@ -15,7 +15,7 @@
         :root {
             --primary: #10B981; --primary-dark: #059669; --bg-color: #F3F4F6;
             --card-bg: #FFFFFF; --text-main: #1F2937; --text-muted: #6B7280; --border: #E5E7EB;
-            --siswa-color: #10B981; --guru-color: #3B82F6;
+            --siswa-color: #10B981; --guru-color: #3B82F6; --rekap-color: #8B5CF6;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { background: linear-gradient(135deg, #E0F2FE 0%, #FCE7F3 100%); min-height: 100vh; padding: 20px; display: flex; justify-content: center; align-items: flex-start; }
@@ -23,10 +23,11 @@
         .app-container { background: var(--card-bg); width: 100%; max-width: 1200px; border-radius: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); padding: 30px; display: flex; flex-direction: column; gap: 20px; border: 1px solid rgba(255,255,255,0.5); }
         
         /* Navigasi Tab */
-        .nav-tabs { display: flex; gap: 10px; margin-bottom: 10px; background: #F3F4F6; padding: 5px; border-radius: 16px; }
-        .nav-tab { flex: 1; text-align: center; padding: 12px; border-radius: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.3s; border: none; background: transparent; font-size: 16px; }
+        .nav-tabs { display: flex; gap: 10px; margin-bottom: 10px; background: #F3F4F6; padding: 5px; border-radius: 16px; overflow-x: auto; }
+        .nav-tab { flex: 1; text-align: center; padding: 12px; border-radius: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.3s; border: none; background: transparent; font-size: 14px; white-space: nowrap; }
         .nav-tab.active-siswa { background: white; color: var(--siswa-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
         .nav-tab.active-guru { background: white; color: var(--guru-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .nav-tab.active-rekap { background: white; color: var(--rekap-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
         .nav-tab:hover { background: #E5E7EB; }
 
         .header { display: flex; justify-content: space-between; align-items: center; }
@@ -40,40 +41,43 @@
         .profile-icon { width: 45px; height: 45px; background: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 20px; }
         
         .hero-card { border-radius: 24px; padding: 30px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); transition: all 0.3s; }
-        .hero-siswa { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); }
-        .hero-guru { background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2); }
+        .hero-siswa { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); }
+        .hero-guru { background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%); }
+        .hero-rekap { background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%); }
         .hero-text h2 { font-size: 28px; margin-bottom: 8px; font-weight: 800;}
         .hero-text p { font-size: 15px; opacity: 0.9; max-width: 400px; }
         
-        .filter-section { display: flex; gap: 15px; flex-wrap: wrap; background: #F9FAFB; padding: 15px; border-radius: 16px; border: 1px solid var(--border); }
+        .filter-section { display: flex; gap: 15px; flex-wrap: wrap; background: #F9FAFB; padding: 15px; border-radius: 16px; border: 1px solid var(--border); align-items: center; }
         .filter-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 150px;}
         .filter-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: 5px;}
         select { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: white; font-size: 14px; color: var(--text-main); outline: none; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2310B981%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 16px top 50%; background-size: 10px auto; }
         select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
         
-        .btn-refresh { color: white; border: none; border-radius: 12px; padding: 12px 24px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; margin-top: 22px; }
+        .btn-refresh { color: white; border: none; border-radius: 12px; padding: 12px 24px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 22px;}
         .btn-siswa { background: var(--siswa-color); }
         .btn-siswa:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .btn-guru { background: var(--guru-color); }
         .btn-guru:hover { background: #2563EB; transform: translateY(-2px); }
+        .btn-rekap { background: var(--rekap-color); }
+        .btn-rekap:hover { background: #7C3AED; transform: translateY(-2px); }
+        .btn-excel { background: #059669; margin-left: 10px; }
+        .btn-excel:hover { background: #047857; transform: translateY(-2px); }
 
         .table-container { width: 100%; overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1000px; }
-        th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: center; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1200px; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: center; }
         th { background: #F9FAFB; color: var(--text-muted); font-weight: 700; font-size: 12px; text-transform: uppercase; position: sticky; top: 0; }
         td { color: var(--text-main); }
         td:nth-child(2), td:nth-child(3) { text-align: left; font-weight: 500; }
         th:nth-child(2), th:nth-child(3) { text-align: left; }
         
-        .hadir { display: inline-block; padding: 4px 8px; background: #D1FAE5; color: var(--primary-dark); border-radius: 8px; font-weight: 800; font-size: 12px; margin: 2px; }
-        .pulang { display: inline-block; padding: 4px 8px; background: #DBEAFE; color: #1D4ED8; border-radius: 8px; font-weight: 800; font-size: 12px; margin: 2px; }
+        .badge-hadir { display: inline-block; padding: 4px 6px; background: #D1FAE5; color: var(--primary-dark); border-radius: 6px; font-weight: 700; font-size: 11px; margin: 2px; }
+        .badge-pulang { display: inline-block; padding: 4px 6px; background: #DBEAFE; color: #1D4ED8; border-radius: 6px; font-weight: 700; font-size: 11px; margin: 2px; }
         
         .loading { text-align: center; padding: 40px; color: var(--text-muted); font-weight: 600;}
         .hidden { display: none !important; }
 
-        /* ========================================================
-           CSS UNTUK MODAL POP-UP INSTALL
-           ======================================================== */
+        /* MODAL INSTALL */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
@@ -88,14 +92,10 @@
             position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
             animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
         .modal-content img { width: 120px; height: 120px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); }
         .modal-content h2 { font-size: 24px; color: var(--text-main); margin-bottom: 10px; font-weight: 800; }
         .modal-content p { color: var(--text-muted); font-size: 15px; margin-bottom: 30px; line-height: 1.5; }
-        
         .btn-install-besar {
             display: flex; justify-content: center; align-items: center; gap: 10px;
             width: 100%; padding: 18px; background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
@@ -104,13 +104,7 @@
             transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
         }
         .btn-install-besar:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(16, 185, 129, 0.4); }
-        
-        .btn-close-modal {
-            position: absolute; top: 15px; right: 15px;
-            background: #F3F4F6; border: none; width: 35px; height: 35px;
-            border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted);
-            display: flex; justify-content: center; align-items: center; transition: 0.2s;
-        }
+        .btn-close-modal { position: absolute; top: 15px; right: 15px; background: #F3F4F6; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-muted); display: flex; justify-content: center; align-items: center; transition: 0.2s; }
         .btn-close-modal:hover { background: #E5E7EB; color: #EF4444; }
         .manual-instruction { margin-top: 15px; font-size: 12px; color: #9CA3AF; }
 
@@ -118,41 +112,34 @@
             .app-container { padding: 20px; border-radius: 24px; }
             .hero-card { flex-direction: column; text-align: center; gap: 20px; }
             .filter-section { flex-direction: column; }
-            .btn-refresh { width: 100%; margin-top: 10px; }
-            .nav-tab { font-size: 14px; padding: 10px; }
+            .btn-refresh { width: 100%; margin-top: 10px; margin-left: 0; }
+            .nav-tab { font-size: 12px; padding: 10px; }
             .header { flex-direction: column; align-items: flex-start; gap: 10px; }
             .modal-content { padding: 30px 20px; }
-            .modal-content img { width: 90px; height: 90px; }
         }
     </style>
 </head>
 <body>
 
-<!-- ========================================================
-     POP-UP MODAL INSTALL (MUNCUL OTOMATIS)
-     ======================================================== -->
+<!-- POP-UP MODAL INSTALL -->
 <div id="installModal" class="modal-overlay hidden">
     <div class="modal-content">
         <button class="btn-close-modal" onclick="tutupModal()">✕</button>
-        <!-- Pastikan nama file gambarnya sesuai -->
         <img src="icon-192.png" alt="Logo Absensi">
         <h2>Install Aplikasi Absensi</h2>
         <p>Dapatkan akses lebih cepat dan tanpa browser! Install aplikasi ini ke layar utama HP Anda sekarang.</p>
-        
-        <button id="btnModalInstall" class="btn-install-besar">
-            📲 Install Sekarang
-        </button>
-        
-        <p class="manual-instruction">Jika tombol tidak berfungsi, klik titik tiga di pojok kanan atas browser lalu pilih <b>"Install App"</b> atau <b>"Tambahkan ke Layar Utama"</b>.</p>
+        <button id="btnModalInstall" class="btn-install-besar">📲 Install Sekarang</button>
+        <p class="manual-instruction">Jika tombol tidak berfungsi, klik titik tiga di pojok kanan atas browser lalu pilih <b>"Install App"</b>.</p>
     </div>
 </div>
 
 <div class="app-container">
     
-    <!-- TAB NAVIGASI -->
+    <!-- NAVIGASI TAB -->
     <div class="nav-tabs">
         <button id="tabSiswa" class="nav-tab active-siswa" onclick="gantiTab('siswa')">👨‍🎓 Absensi Siswa</button>
         <button id="tabGuru" class="nav-tab" onclick="gantiTab('guru')">👨‍🏫 Absensi Guru</button>
+        <button id="tabRekap" class="nav-tab" onclick="gantiTab('rekap')">📊 Rekap Bulanan</button>
     </div>
 
     <!-- BAGIAN SISWA -->
@@ -167,15 +154,13 @@
                 <div class="profile-icon" style="background: var(--siswa-color);">S</div>
             </div>
         </div>
-
         <div class="hero-card hero-siswa" style="margin-bottom: 20px;">
             <div class="hero-text">
                 <h2>Pantau Kehadiran Siswa</h2>
-                <p>Data absensi otomatis dari RFID tersimpan rapi. Silakan gunakan filter di bawah untuk melihat rekap bulanan.</p>
+                <p>Data absensi otomatis dari RFID tersimpan rapi. Silakan gunakan filter di bawah.</p>
             </div>
             <div style="font-size: 60px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">📊</div>
         </div>
-
         <div class="filter-section">
             <div class="filter-group">
                 <label>Sekolah</label>
@@ -190,7 +175,6 @@
             <div class="filter-group"><label>Tahun</label><select id="fTahunSiswa"></select></div>
             <button class="btn-refresh btn-siswa" onclick="ambilDataSiswa()">Tampilkan Data</button>
         </div>
-
         <div class="table-container" style="margin-top: 20px;">
             <table id="tabelSiswa"><thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead></table>
         </div>
@@ -208,20 +192,18 @@
                 <div class="profile-icon" style="background: var(--guru-color);">G</div>
             </div>
         </div>
-
         <div class="hero-card hero-guru" style="margin-bottom: 20px;">
             <div class="hero-text">
                 <h2>Pantau Kehadiran Guru</h2>
-                <p>Data absensi otomatis dari RFID tersimpan rapi. Silakan gunakan filter di bawah untuk melihat rekap bulanan.</p>
+                <p>Data absensi otomatis dari RFID tersimpan rapi. Silakan gunakan filter di bawah.</p>
             </div>
             <div style="font-size: 60px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">📊</div>
         </div>
-
         <div class="filter-section">
             <div class="filter-group">
                 <label>Sekolah</label>
                 <select id="fSekolahGuru">
-                    <option value="MI">MI (Madrasah Ibtidaiyah)</option>
+                    <option value="MI">MI</option>
                     <option value="SMP">SMP</option>
                     <option value="SMK">SMK</option>
                 </select>
@@ -230,9 +212,47 @@
             <div class="filter-group"><label>Tahun</label><select id="fTahunGuru"></select></div>
             <button class="btn-refresh btn-guru" onclick="ambilDataGuru()">Tampilkan Data</button>
         </div>
-
         <div class="table-container" style="margin-top: 20px;">
             <table id="tabelGuru"><thead><tr><th colspan="35" class="loading">⏳ Memuat data...</th></tr></thead></table>
+        </div>
+    </div>
+
+    <!-- BAGIAN REKAP -->
+    <div id="kontenRekap" class="hidden">
+        <div class="header" style="margin-bottom: 20px;">
+            <div>
+                <h1>Rekap Kehadiran</h1>
+                <p>Ringkasan total kehadiran per bulan.</p>
+            </div>
+            <div class="profile-icon" style="background: var(--rekap-color);">📈</div>
+        </div>
+        <div class="hero-card hero-rekap" style="margin-bottom: 20px;">
+            <div class="hero-text">
+                <h2>Laporan Kehadiran</h2>
+                <p>Lihat total hari hadir, izin, atau alpa untuk siswa dan guru dalam satu tampilan.</p>
+            </div>
+            <div style="font-size: 60px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">📈</div>
+        </div>
+        <div class="filter-section">
+            <div class="filter-group">
+                <label>Kategori</label>
+                <select id="fKategoriRekap" onchange="gantiKategoriRekap()">
+                    <option value="siswa">Rekap Siswa (MI/SMP/SMK)</option>
+                    <option value="guru">Rekap Guru</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Jenjang</label>
+                <select id="fSekolahRekap"></select>
+            </div>
+            <div class="filter-group"><label>Bulan</label><select id="fBulanRekap"></select></div>
+            <div class="filter-group"><label>Tahun</label><select id="fTahunRekap"></select></div>
+            
+            <button class="btn-refresh btn-rekap" onclick="ambilDataRekap()">Tampilkan Rekap</button>
+            <button class="btn-refresh btn-excel" onclick="unduhExcel()">📥 Unduh Excel</button>
+        </div>
+        <div class="table-container" style="margin-top: 20px;">
+            <table id="tabelRekap"><thead><tr><th colspan="10" class="loading">⏳ Memuat data rekap...</th></tr></thead></table>
         </div>
     </div>
 
@@ -259,23 +279,18 @@
         });
     }
 
-    // Tampilkan Modal saat halaman dimuat (kecuali sudah diinstal)
     window.addEventListener('load', () => {
-        // Jika diakses lewat file:///, jangan tampilkan
         if(window.location.protocol !== 'file:') {
             document.getElementById('installModal').classList.remove('hidden');
         }
     });
 
-    // Tangkap event install Chrome
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault(); 
         deferredPrompt = e;
-        // Pastikan modal tetap terbuka saat tombol install siap
         document.getElementById('installModal').classList.remove('hidden');
     });
 
-    // Aksi tombol Install Besar
     document.getElementById('btnModalInstall').addEventListener('click', async () => {
         if (!deferredPrompt) {
             alert("Browser belum siap untuk install. Pastikan Anda menggunakan Chrome dan membuka lewat HTTPS/localhost.");
@@ -284,17 +299,15 @@
         deferredPrompt.prompt(); 
         const { outcome } = await deferredPrompt.userChoice;
         if (outcome === 'accepted') {
-            tutupModal(); // Tutup modal jika sukses
+            tutupModal(); 
         }
         deferredPrompt = null;
     });
 
-    // Tombol Close Modal
     function tutupModal() {
         document.getElementById('installModal').classList.add('hidden');
     }
 
-    // Sembunyikan jika sudah diinstal
     window.addEventListener('appinstalled', () => {
         tutupModal();
     });
@@ -317,7 +330,7 @@
     }
 
     // ========================================================
-    // LOGIKA UTAMA DASHBOARD
+    // LOGIKA UTAMA DASHBOARD & NAVIGASI TAB
     // ========================================================
     window.addEventListener('load', function() {
         if (Notification.permission === "granted") {
@@ -329,6 +342,7 @@
 
         isiDropdown('fBulanSiswa', 'fTahunSiswa');
         isiDropdown('fBulanGuru', 'fTahunGuru');
+        isiDropdown('fBulanRekap', 'fTahunRekap');
 
         const jam = new Date().getHours();
         let sapaan = "Selamat Pagi";
@@ -338,11 +352,17 @@
         document.getElementById('greetingSiswa').innerText = sapaan + ", Admin 👋";
         document.getElementById('greetingGuru').innerText = sapaan + ", Admin 👋";
 
+        // Panggil fungsi untuk mengisi dropdown sekolah di tab rekap pertama kali
+        gantiKategoriRekap();
+
+        // Tampilkan data awal (Siswa)
         ambilDataSiswa();
     });
 
     function isiDropdown(idBulan, idTahun) {
+        // 1. Isi Dropdown Bulan
         const fBulan = document.getElementById(idBulan);
+        fBulan.innerHTML = "";
         namaBulan.forEach((bln, index) => {
             const option = document.createElement("option");
             option.value = index + 1;
@@ -351,11 +371,17 @@
             fBulan.appendChild(option);
         });
 
+        // 2. Isi Dropdown Tahun (Mulai dari tahun ini sampai 2030)
         const fTahun = document.getElementById(idTahun);
-        for (let i = 0; i < 3; i++) {
+        fTahun.innerHTML = "";
+        
+        const batasTahun = 2030;
+        const mulaiTahun = currentYear < 2026 ? 2026 : currentYear; 
+
+        for (let i = mulaiTahun; i <= batasTahun; i++) {
             const option = document.createElement("option");
-            option.value = currentYear - i;
-            option.text = currentYear - i;
+            option.value = i;
+            option.text = i;
             fTahun.appendChild(option);
         }
     }
@@ -363,24 +389,211 @@
     function gantiTab(tab) {
         const tabSiswa = document.getElementById('tabSiswa');
         const tabGuru = document.getElementById('tabGuru');
+        const tabRekap = document.getElementById('tabRekap');
         const kontenSiswa = document.getElementById('kontenSiswa');
         const kontenGuru = document.getElementById('kontenGuru');
+        const kontenRekap = document.getElementById('kontenRekap');
+
+        tabSiswa.className = 'nav-tab';
+        tabGuru.className = 'nav-tab';
+        tabRekap.className = 'nav-tab';
+        kontenSiswa.classList.add('hidden');
+        kontenGuru.classList.add('hidden');
+        kontenRekap.classList.add('hidden');
 
         if (tab === 'siswa') {
             tabSiswa.className = 'nav-tab active-siswa';
-            tabGuru.className = 'nav-tab';
             kontenSiswa.classList.remove('hidden');
-            kontenGuru.classList.add('hidden');
             ambilDataSiswa();
-        } else {
-            tabSiswa.className = 'nav-tab';
+        } else if (tab === 'guru') {
             tabGuru.className = 'nav-tab active-guru';
             kontenGuru.classList.remove('hidden');
-            kontenSiswa.classList.add('hidden');
             ambilDataGuru();
+        } else {
+            tabRekap.className = 'nav-tab active-rekap';
+            kontenRekap.classList.remove('hidden');
+            ambilDataRekap();
         }
     }
 
+    // ================= FUNGSI REKAP =================
+    function gantiKategoriRekap() {
+        const kategori = document.getElementById('fKategoriRekap').value;
+        const fSekolah = document.getElementById('fSekolahRekap');
+        fSekolah.innerHTML = "";
+
+        if (kategori === 'siswa') {
+            const sekolahSiswa = ["MI", "SMP", "SMK"];
+            sekolahSiswa.forEach(s => {
+                const option = document.createElement("option");
+                option.value = s; option.text = s;
+                fSekolah.appendChild(option);
+            });
+        } else {
+            const sekolahGuru = ["MI","SMP","SMK"];
+            sekolahGuru.forEach(s => {
+                const option = document.createElement("option");
+                option.value = s; option.text = s;
+                fSekolah.appendChild(option);
+            });
+        }
+    }
+
+    function ambilDataRekap() {
+        const kategori = document.getElementById('fKategoriRekap').value;
+        const jenjang = document.getElementById('fSekolahRekap').value;
+        const bulan = document.getElementById('fBulanRekap').value;
+        const tahun = document.getElementById('fTahunRekap').value;
+        const tabel = document.getElementById('tabelRekap');
+
+        tabel.innerHTML = '<thead><tr><th colspan="10" class="loading">⏳ Sedang mengambil data rekap...</th></tr></thead>';
+
+        const urlApi = (kategori === 'siswa') ? URL_SISWA : URL_GURU;
+
+        if (kategori === 'siswa') {
+            let listSekolah = [];
+            if (jenjang === "MI") listSekolah = ["MI 1","MI 2","MI 3","MI 4","MI 5","MI 6"];
+            else if (jenjang === "SMP") listSekolah = ["SMP 1","SMP 2","SMP 3"];
+            else if (jenjang === "SMK") listSekolah = ["SMK 1","SMK 2","SMK 3"];
+
+            Promise.all(listSekolah.map(sek => 
+                fetch(`${urlApi}?aksi=get_rekap&sekolah=${encodeURIComponent(sek)}&bulan=${bulan}&tahun=${tahun}`)
+                .then(r => r.json())
+                .catch(() => null)
+            )).then(results => {
+                let combinedData = [];
+                let header = null;
+
+                results.forEach((res, index) => {
+                    if (res && res.status === "success" && res.data && res.data.data && res.data.data.length > 1) {
+                        let dataSekolah = res.data.data;
+                        if (!header) header = dataSekolah[0];
+                        
+                        for(let i = 1; i < dataSekolah.length; i++) {
+                            if (dataSekolah[i][1]) {
+                                let row = [...dataSekolah[i]];
+                                row[1] = `${row[1]} (${listSekolah[index]})`; 
+                                row[2] = `${row[2]} - ${listSekolah[index]}`; 
+                                combinedData.push(row);
+                            }
+                        }
+                    }
+                });
+
+                if (header && combinedData.length > 0) {
+                    let finalData = [header, ...combinedData];
+                    renderTabelRekap(tabel, finalData, kategori);
+                } else {
+                    tabel.innerHTML = '<thead><tr><th colspan="10" class="loading" style="color:#EF4444;">Belum ada data absensi di jenjang ini.</th></tr></thead>';
+                }
+            });
+        } else {
+            fetch(`${urlApi}?aksi=get_rekap&sekolah=${encodeURIComponent(jenjang)}&bulan=${bulan}&tahun=${tahun}`)
+                .then(response => response.json())
+                .then(res => {
+                    if (res.status === "success" && res.data && res.data.data) {
+                        const data = res.data.data;
+                        if (data.length <= 1) {
+                            tabel.innerHTML = '<thead><tr><th colspan="10" class="loading" style="color:#EF4444;">Belum ada data guru untuk bulan ini.</th></tr></thead>';
+                            return;
+                        }
+                        renderTabelRekap(tabel, data, kategori);
+                    } else {
+                        tabel.innerHTML = '<thead><tr><th colspan="10" class="loading" style="color:#EF4444;">Sheet Rekap belum dibuat atau data kosong.</th></tr></thead>';
+                    }
+                })
+                .catch(error => {
+                    tabel.innerHTML = '<thead><tr><th colspan="10" class="loading" style="color:#EF4444;">Gagal terhubung ke server.</th></tr></thead>';
+                });
+        }
+    }
+
+    function renderTabelRekap(tabelElement, data, kategori) {
+        let html = '<thead><tr>';
+        html += `<th>NO</th><th>NAMA ${kategori.toUpperCase()}</th><th>${kategori === 'siswa' ? 'KELAS' : 'JABATAN'}</th><th>TOTAL HADIR</th><th>TOTAL PULANG</th><th>PERSENTASE HADIR</th>`;
+        html += '</tr></thead><tbody>';
+
+        for (let i = 1; i < data.length; i++) {
+            if (!data[i][1]) continue; 
+
+            let jumlahHadir = 0;
+            let jumlahPulang = 0;
+            
+            for (let j = 3; j <= 33; j++) {
+                let nilai = data[i][j] ? data[i][j].toString() : "";
+                if (nilai.includes("H")) jumlahHadir++;
+                if (nilai.includes("P")) jumlahPulang++;
+            }
+
+            let persentase = Math.round((jumlahHadir / 30) * 100);
+            if (persentase > 100) persentase = 100;
+
+            html += '<tr>';
+            html += `<td>${i}</td>`; 
+            html += `<td style="text-align:left;">${data[i][1]}</td>`;
+            html += `<td style="text-align:left;">${data[i][2]}</td>`;
+            html += `<td style="font-weight:bold; color:#10B981;">${jumlahHadir} Hari</td>`;
+            html += `<td style="font-weight:bold; color:#3B82F6;">${jumlahPulang} Hari</td>`;
+            html += `<td><span class="badge-hadir">${persentase}%</span></td>`;
+            html += '</tr>';
+        }
+        html += '</tbody>';
+        tabelElement.innerHTML = html;
+    }
+
+    // ========================================================
+    // FUNGSI UNDUH EXCEL (RAPI & BERWARNA)
+    // ========================================================
+    function unduhExcel() {
+        const tabel = document.getElementById('tabelRekap');
+        
+        if (tabel.rows.length <= 1 || tabel.innerHTML.includes("loading")) {
+            alert("Silakan tampilkan data rekap terlebih dahulu sebelum mengunduh.");
+            return;
+        }
+
+        let tableHTML = tabel.outerHTML;
+        
+        let template = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" 
+                  xmlns:x="urn:schemas-microsoft-com:office:excel" 
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    table { border-collapse: collapse; font-family: Arial, sans-serif; }
+                    th { background-color: #10B981; color: white; padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold;}
+                    td { padding: 8px; border: 1px solid #ddd; text-align: left; }
+                    td:nth-child(1), td:nth-child(4), td:nth-child(5), td:nth-child(6) { text-align: center; }
+                </style>
+            </head>
+            <body>
+                <h2>REKAP ABSENSI</h2>
+                <p>Tanggal Unduh: ${new Date().toLocaleDateString('id-ID')}</p>
+                ${tableHTML}
+            </body>
+            </html>
+        `;
+
+        const blob = new Blob([template], { type: 'application/vnd.ms-excel' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        
+        const kategori = document.getElementById('fKategoriRekap').value;
+        const sekolah = document.getElementById('fSekolahRekap').value;
+        const bulan = document.getElementById('fBulanRekap').options[document.getElementById('fBulanRekap').selectedIndex].text;
+        const tahun = document.getElementById('fTahunRekap').value;
+        
+        a.href = url;
+        a.download = `Rekap_Absensi_${kategori}_${sekolah}_${bulan}_${tahun}.xls`;
+        
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // ================= FUNGSI SISWA (TAB 1) =================
     function ambilDataSiswa() {
         const sekolah = document.getElementById('fSekolahSiswa').value;
         const bulan = document.getElementById('fBulanSiswa').value;
@@ -404,11 +617,11 @@
                 }
             })
             .catch(error => {
-                console.error('Error:', error);
                 tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Gagal terhubung ke server.</th></tr></thead>';
             });
     }
 
+    // ================= FUNGSI GURU (TAB 2) =================
     function ambilDataGuru() {
         const sekolah = document.getElementById('fSekolahGuru').value;
         const bulan = document.getElementById('fBulanGuru').value;
@@ -432,11 +645,11 @@
                 }
             })
             .catch(error => {
-                console.error('Error:', error);
                 tabel.innerHTML = '<thead><tr><th colspan="35" class="loading" style="color:#EF4444;">Gagal terhubung ke server.</th></tr></thead>';
             });
     }
 
+    // ================= RENDER TABEL HARIAN (SISWA & GURU) =================
     function renderTabel(tabelElement, data, judulKolom2, judulKolom3) {
         let html = '<thead><tr>';
         data[0].forEach((kolom, index) => {
@@ -451,24 +664,32 @@
 
             html += '<tr>';
             for (let j = 0; j < data[i].length; j++) {
-                let nilai = data[i][j];
+                let nilai = data[i][j] ? data[i][j].toString() : "";
                 
                 if (j >= 3 && j <= 33) { 
-                    if (nilai === "H") {
-                        html += `<td><span class="hadir">H</span></td>`;
-                    } else if (nilai === "P") {
-                        html += `<td><span class="pulang">P</span></td>`;
-                    } else if (nilai && nilai.includes("/")) {
-                        html += `<td><span class="hadir">H</span> <span class="pulang">P</span></td>`;
+                    if (nilai.includes("/")) {
+                        let parts = nilai.split("/");
+                        html += `<td>`;
+                        parts.forEach(part => {
+                            part = part.trim();
+                            if (part.startsWith("H")) html += `<span class="badge-hadir">${part}</span> `;
+                            else if (part.startsWith("P")) html += `<span class="badge-pulang">${part}</span> `;
+                            else html += `${part} `;
+                        });
+                        html += `</td>`;
+                    } else if (nilai.startsWith("H")) {
+                        html += `<td><span class="badge-hadir">${nilai}</span></td>`;
+                    } else if (nilai.startsWith("P")) {
+                        html += `<td><span class="badge-pulang">${nilai}</span></td>`;
                     } else {
-                        html += `<td>${nilai !== null ? nilai : ""}</td>`;
+                        html += `<td>${nilai}</td>`;
                     }
                 } 
                 else if (j === 1 || j === 2) {
-                    html += `<td>${nilai !== null ? nilai : ""}</td>`;
+                    html += `<td>${nilai}</td>`;
                 } 
                 else {
-                    html += `<td>${nilai !== null ? nilai : ""}</td>`;
+                    html += `<td>${nilai}</td>`;
                 }
             }
             html += '</tr>';
